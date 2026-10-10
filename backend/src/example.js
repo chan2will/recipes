@@ -9,7 +9,10 @@ const post = new Post({
   tags: ['hello', 'mongoose'],
 })
 
-await post.save()
+const createdPost = await post.save()
+await Post.findByIdAndUpdate(createdPost._id, {
+  $set: { title: 'Hello twice, Chandler' },
+})
 
 const posts = await Post.find()
 console.log(posts)
