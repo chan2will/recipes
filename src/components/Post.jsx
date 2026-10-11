@@ -1,0 +1,17 @@
+import PropTypes from 'prop-types'
+export function Post({ title, contents, author }) {
+  return (
+    <article>
+      <h2>{title}</h2>
+      <p>{contents}</p>
+      <p>
+        <strong>Author:</strong> {author}
+      </p>
+    </article>
+  )
+}
+Post.propTypes = {
+  title: PropTypes.string.isRequired,
+  contents: PropTypes.string.isRequired,
+  author: PropTypes.string.isRequired,
+}
