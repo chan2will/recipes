@@ -1,0 +1,33 @@
+services:
+  blog-database:
+    image: mongo
+    ports:
+      - '27017:27017'
+    healthcheck:
+      test: ['CMD', 'mongosh', '--quiet', '--eval', 'db.adminCommand("ping").ok']
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+  blog-backend:
+    build: backend/
+    environment:
+      PORT: 3001
+      DATABASE_URL: mongodb://host.docker.internal:27017/blog
+    extra_hosts:
+      - 'host.docker.internal:host-gateway'
+    ports:
+      - '3001:3001'
+    restart: unless-stopped
+    depends_on:
+      blog-database:
+        condition: service_healthy
+  blog-frontend:
+    build:
+      context: .
+      args:
+        VITE_BACKEND_URL: https://studious-robot-q77qjvpgxv24g4g-3001.app.github.dev/api/v1
+    ports:
+      - '3000:80'
+    depends_on:
+      - blog-backend
