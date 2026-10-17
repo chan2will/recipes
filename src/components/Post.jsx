@@ -3,7 +3,7 @@ export function Post({ title, contents, author }) {
   return (
     <article>
       <h2>{title}</h2>
-      <p>{contents}</p>
+      {contents && <p>{contents}</p>}
       <p>
         <strong>Author:</strong> {author}
       </p>
@@ -12,6 +12,6 @@ export function Post({ title, contents, author }) {
 }
 Post.propTypes = {
   title: PropTypes.string.isRequired,
-  contents: PropTypes.string.isRequired,
+  contents: PropTypes.string,
   author: PropTypes.string.isRequired,
 }
