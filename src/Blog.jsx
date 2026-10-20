@@ -19,7 +19,7 @@ export function Blog() {
 
   return (
     <div style={{ padding: 8 }}>
-      <h1>Le Blog</h1>
+      <h1>Chandler&apos;s Blog</h1>
       <CreatePost />
       <br />
       Filter by:
