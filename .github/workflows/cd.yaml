@@ -20,32 +20,38 @@ jobs:
         with:
           service_account: ${{ secrets.GOOGLECLOUD_SERVICE_ACCOUNT }}
           credentials_json: ${{ secrets.GOOGLECLOUD_CREDENTIALS }}
-      - name: build and push backend image
+      - id: build-backend
+        name: build and push backend image
         uses: docker/build-push-action@v4
         with:
           context: ./backend
           file: ./backend/Dockerfile
           push: true
-          tags: ${{ secrets.DOCKERHUB_USERNAME }}/blog-backend:latest
+          tags: |
+            ${{ secrets.DOCKERHUB_USERNAME }}/blog-backend:${{ github.sha }}
+            ${{ secrets.DOCKERHUB_USERNAME }}/blog-backend:latest
       - id: deploy-backend
         name: Deploy backend to GCP Cloud Run
         uses: google-github-actions/deploy-cloudrun@v1
         with:
           service: blog-backend
-          image: ${{ secrets.DOCKERHUB_USERNAME }}/blog-backend:latest
+          image: ${{ secrets.DOCKERHUB_USERNAME }}/blog-backend@${{ steps.build-backend.outputs.digest }}
           region: ${{ secrets.GOOGLECLOUD_REGION }}
-      - name: build and push frontend image
+      - id: build-frontend
+        name: build and push frontend image
         uses: docker/build-push-action@v4
         with:
           context: .
           file: ./Dockerfile
           push: true
-          tags: ${{ secrets.DOCKERHUB_USERNAME }}/blog-frontend:latest
+          tags: |
+            ${{ secrets.DOCKERHUB_USERNAME }}/blog-frontend:${{ github.sha }}
+            ${{ secrets.DOCKERHUB_USERNAME }}/blog-frontend:latest
           build-args: VITE_BACKEND_URL=https://${{ steps.deploy-backend.outputs.url }}/api/v1
       - id: deploy-frontend
         name: Deploy frontend to GCP Cloud Run
         uses: google-github-actions/deploy-cloudrun@v1
         with:
           service: blog-frontend
-          image: ${{ secrets.DOCKERHUB_USERNAME }}/blog-frontend:latest
+          image: ${{ secrets.DOCKERHUB_USERNAME }}/blog-frontend@${{ steps.build-frontend.outputs.digest }}
           region: ${{ secrets.GOOGLECLOUD_REGION }}
