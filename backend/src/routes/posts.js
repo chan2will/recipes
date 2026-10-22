@@ -8,7 +8,7 @@ import {
   createPost,
   PostAuthorError,
 } from '../services/posts.js'
-//import { requireAuth } from '../middleware/jwt.js'
+import { requireAuth } from '../middleware/jwt.js'
 
 export function postRoutes(app) {
   app.get('/api/v1/posts', async (req, res) => {
@@ -32,7 +32,7 @@ export function postRoutes(app) {
     res.json(post)
   })
 
-  app.post('/api/v1/posts', async (req, res, next) => {
+  app.post('/api/v1/posts', requireAuth, async (req, res, next) => {
     try {
       const newPost = await createPost(req.auth.sub, req.body)
       res.status(201).json(newPost)
@@ -44,7 +44,7 @@ export function postRoutes(app) {
     }
   })
 
-  app.patch('/api/v1/posts/:id', async (req, res) => {
+  app.patch('/api/v1/posts/:id', requireAuth, async (req, res) => {
     const updatedPost = await updatePostById(
       req.auth.sub,
       req.params.id,
@@ -56,7 +56,7 @@ export function postRoutes(app) {
     res.json(updatedPost)
   })
 
-  app.delete('/api/v1/posts/:id', async (req, res) => {
+  app.delete('/api/v1/posts/:id', requireAuth, async (req, res) => {
     const deletedPost = await deletePostById(req.auth.sub, req.params.id)
     if (!deletedPost) {
       return res.status(404).json({ error: 'Post not found' })
