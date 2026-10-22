@@ -15,5 +15,9 @@ export const createPost = async (post) => {
     },
     body: JSON.stringify(post),
   })
-  return await res.json()
+  const result = await res.json()
+  if (!res.ok) {
+    throw new Error(result.error || 'Failed to create post')
+  }
+  return result
 }

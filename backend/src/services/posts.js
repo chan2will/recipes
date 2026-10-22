@@ -1,6 +1,9 @@
 import { Post } from '../db/models/post.js'
-export async function createPost({ title, author, contents, tags }) {
-  const post = new Post({ title, author, contents, tags })
+
+export class PostAuthorError extends Error {}
+
+export async function createPost(userId, { title, contents, tags }) {
+  const post = new Post({ title, author: userId, contents, tags })
   return await post.save()
 }
 
@@ -28,16 +31,17 @@ export async function getPostById(postId) {
 }
 
 export async function updatePostById(
+  userId,
   postId,
-  { title, author, contents, tags },
+  { title, contents, tags },
 ) {
   return await Post.findOneAndUpdate(
-    { _id: postId },
-    { $set: { title, author, contents, tags } },
+    { _id: postId, author: userId },
+    { $set: { title, contents, tags } },
     { new: true },
   )
 }
 
-export async function deletePostById(postId) {
-  return await Post.deleteOne(postId)
+export async function deletePostById(userId, postId) {
+  return await Post.deleteOne({ _id: postId, author: userId })
 }

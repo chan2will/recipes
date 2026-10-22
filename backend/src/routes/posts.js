@@ -6,7 +6,9 @@ import {
   updatePostById,
   deletePostById,
   createPost,
+  PostAuthorError,
 } from '../services/posts.js'
+import { requireAuth } from '../middleware/jwt.js'
 
 export function postRoutes(app) {
   app.get('/api/v1/posts', async (req, res) => {
@@ -30,14 +32,24 @@ export function postRoutes(app) {
     res.json(post)
   })
 
-  app.post('/api/v1/posts', async (req, res) => {
-    const { title, author, contents, tags } = req.body
-    const newPost = await createPost({ title, author, contents, tags })
-    res.status(201).json(newPost)
+  app.post('/api/v1/posts', requireAuth, async (req, res, next) => {
+    try {
+      const newPost = await createPost(req.auth.sub, req.body)
+      res.status(201).json(newPost)
+    } catch (error) {
+      if (error instanceof PostAuthorError) {
+        return res.status(400).json({ error: error.message })
+      }
+      next(error)
+    }
   })
 
-  app.put('/api/v1/posts/:id', async (req, res) => {
-    const updatedPost = await updatePostById(req.params.id, req.body)
+  app.patch('/api/v1/posts/:id', async (req, res) => {
+    const updatedPost = await updatePostById(
+      req.auth.sub,
+      req.params.id,
+      req.body,
+    )
     if (!updatedPost) {
       return res.status(404).json({ error: 'Post not found' })
     }
@@ -45,7 +57,7 @@ export function postRoutes(app) {
   })
 
   app.delete('/api/v1/posts/:id', async (req, res) => {
-    const deletedPost = await deletePostById(req.params.id)
+    const deletedPost = await deletePostById(req.auth.sub, req.params.id)
     if (!deletedPost) {
       return res.status(404).json({ error: 'Post not found' })
     }
