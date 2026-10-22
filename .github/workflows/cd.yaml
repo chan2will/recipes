@@ -56,3 +56,4 @@ jobs:
           service: blog-frontend
           image: ${{ secrets.DOCKERHUB_USERNAME }}/blog-frontend@${{ steps.build-frontend.outputs.digest }}
           region: ${{ secrets.GOOGLECLOUD_REGION }}
+          flags: '--allow-unauthenticated'
