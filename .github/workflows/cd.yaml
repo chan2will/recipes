@@ -37,6 +37,7 @@ jobs:
           service: blog-backend
           image: ${{ secrets.DOCKERHUB_USERNAME }}/blog-backend@${{ steps.build-backend.outputs.digest }}
           region: ${{ secrets.GOOGLECLOUD_REGION }}
+          flags: '--allow-unauthenticated'
       - id: build-frontend
         name: build and push frontend image
         uses: docker/build-push-action@v4
