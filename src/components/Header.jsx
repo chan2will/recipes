@@ -26,7 +26,7 @@ export function Header() {
 
   return (
     <div>
-      <h1>Welcome to my Blog</h1>
+      <h1>The Blog</h1>
 
       <Link to='/signup'>Sign up</Link>
     </div>
