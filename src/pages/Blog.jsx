@@ -1,11 +1,11 @@
-import { CreatePost } from './components/CreatePost.jsx'
-import { PostFilter } from './components/PostFilter.jsx'
-import { PostList } from './components/PostList.jsx'
+import { CreatePost } from '../components/CreatePost.jsx'
+import { PostFilter } from '../components/PostFilter.jsx'
+import { PostList } from '../components/PostList.jsx'
 import { useQuery } from '@tanstack/react-query'
 import { useState } from 'react'
-import { getPosts } from './api/posts.js'
-import { PostSorting } from './components/PostSorting.jsx'
-
+import { getPosts } from '../api/posts.js'
+import { PostSorting } from '../components/PostSorting.jsx'
+import { Header } from '../components/Header.jsx'
 export function Blog() {
   const [author, setAuthor] = useState('')
   const [sortBy, setSortBy] = useState('createdAt')
@@ -19,7 +19,9 @@ export function Blog() {
 
   return (
     <div style={{ padding: 8 }}>
-      <h1>Welcome to my Blog</h1>
+      <Header />
+      <br />
+      {postsQuery.isLoading && <p>Loading posts...</p>}
       <CreatePost />
       <br />
       Filter by:

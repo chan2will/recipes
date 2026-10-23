@@ -34,7 +34,7 @@ export function postRoutes(app) {
 
   app.post('/api/v1/posts', requireAuth, async (req, res, next) => {
     try {
-      const newPost = await createPost(req.auth.sub, req.body)
+      const newPost = await createPost(req.auth.userId, req.body)
       res.status(201).json(newPost)
     } catch (error) {
       if (error instanceof PostAuthorError) {
@@ -46,7 +46,7 @@ export function postRoutes(app) {
 
   app.patch('/api/v1/posts/:id', requireAuth, async (req, res) => {
     const updatedPost = await updatePostById(
-      req.auth.sub,
+      req.auth.userId,
       req.params.id,
       req.body,
     )
@@ -57,7 +57,7 @@ export function postRoutes(app) {
   })
 
   app.delete('/api/v1/posts/:id', requireAuth, async (req, res) => {
-    const deletedPost = await deletePostById(req.auth.sub, req.params.id)
+    const deletedPost = await deletePostById(req.auth.userId, req.params.id)
     if (!deletedPost) {
       return res.status(404).json({ error: 'Post not found' })
     }

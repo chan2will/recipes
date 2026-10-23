@@ -8,10 +8,12 @@ export const getPosts = async (queryParams = {}) => {
 }
 
 export const createPost = async (post) => {
+  const token = window.localStorage.getItem('token')
   const res = await fetch(`${import.meta.env.VITE_BACKEND_URL}/posts`, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
+      ...(token ? { Authorization: `Bearer ${token}` } : {}),
     },
     body: JSON.stringify(post),
   })

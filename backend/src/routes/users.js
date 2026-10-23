@@ -3,7 +3,8 @@ export function userRoutes(app) {
   app.post('/api/v1/user/signup', async (req, res) => {
     try {
       const user = await createUser(req.body)
-      res.status(201).json({ username: user.username })
+      const token = await loginUser(req.body)
+      res.status(201).json({ username: user.username, token })
     } catch (error) {
       res.status(400).json({ error: 'failed to create the user' })
     }
