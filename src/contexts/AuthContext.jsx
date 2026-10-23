@@ -1,9 +1,7 @@
-import { createContext, useState, useContext } from 'react'
+import { useState } from 'react'
 import PropTypes from 'prop-types'
-export const AuthContext = createContext({
-  token: null,
-  setToken: () => {},
-})
+import { AuthContext } from './auth-context.js'
+
 export const AuthContextProvider = ({ children }) => {
   const [token, setToken] = useState(() => window.localStorage.getItem('token'))
   return (
@@ -14,8 +12,4 @@ export const AuthContextProvider = ({ children }) => {
 }
 AuthContextProvider.propTypes = {
   children: PropTypes.node.isRequired,
-}
-export function useAuth() {
-  const { token, setToken } = useContext(AuthContext)
-  return { token, setToken }
 }
