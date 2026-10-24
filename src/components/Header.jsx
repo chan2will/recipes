@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { jwtDecode } from 'jwt-decode'
+import { User } from './User.jsx'
 import { useAuth } from '../contexts/useAuth.js'
 
 export function Header() {
@@ -10,7 +11,7 @@ export function Header() {
 
     return (
       <div>
-        Logged in as <b>{userId}</b>
+        Logged in as <User id={userId} />
         <br />
         <button
           onClick={() => {
@@ -27,8 +28,7 @@ export function Header() {
   return (
     <div>
       <h1>The Blog</h1>
-
-      <Link to='/signup'>Sign up</Link>
+      <Link to='/login'>Login</Link> | <Link to='/signup'>Sign up</Link>
     </div>
   )
 }

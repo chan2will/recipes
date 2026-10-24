@@ -24,7 +24,13 @@ export async function loginUser({ username, password }) {
 }
 
 export async function getUserById(userId) {
-  return await User.findById(userId)
+  try {
+    const user = await User.findById(userId)
+    if (!user) return { username: userId }
+    return { username: user.username }
+  } catch (err) {
+    return { username: userId }
+  }
 }
 
 export async function getUserByUsername(username) {

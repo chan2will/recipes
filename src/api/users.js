@@ -1,5 +1,7 @@
+const API_BASE_URL = import.meta.env.VITE_BACKEND_URL || '/api/v1'
+
 export const signup = async ({ username, email, password }) => {
-  const response = await fetch(`/api/v1/user/signup`, {
+  const response = await fetch(`${API_BASE_URL}/user/signup`, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
@@ -15,7 +17,7 @@ export const signup = async ({ username, email, password }) => {
 }
 
 export const login = async ({ username, password }) => {
-  const response = await fetch(`/api/v1/user/login`, {
+  const response = await fetch(`${API_BASE_URL}/user/login`, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
@@ -28,4 +30,13 @@ export const login = async ({ username, password }) => {
     )
   }
   return await response.json()
+}
+
+export const getUserById = async (id) => {
+  const res = await fetch(`${import.meta.env.VITE_BACKEND_URL}/user/${id}`, {
+    method: 'GET',
+    headers: { 'Content-Type': 'application/json' },
+  })
+
+  return res.json()
 }

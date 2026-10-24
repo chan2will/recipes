@@ -1,11 +1,12 @@
 import PropTypes from 'prop-types'
-export function Post({ title, contents, author }) {
+import { User } from './User.jsx'
+export function Post({ title, contents, author: userId }) {
   return (
     <article>
       <h2>{title}</h2>
       {contents && <p>{contents}</p>}
       <p>
-        <strong>Author:</strong> {author}
+        <strong>Author:</strong> <User id={userId} />
       </p>
     </article>
   )
