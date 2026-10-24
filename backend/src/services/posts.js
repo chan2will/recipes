@@ -1,3 +1,4 @@
+import mongoose from 'mongoose'
 import { Post } from '../db/models/post.js'
 import { User } from '../db/models/user.js'
 
@@ -19,8 +20,12 @@ export async function listAllPosts(options) {
   return await listPosts({}, options)
 }
 
-export async function listPostsByAuthor(authorUsername, options) {
-  const user = await User.findOne({ username: authorUsername })
+export async function listPostsByAuthor(authorIdentifier, options) {
+  if (mongoose.isValidObjectId(authorIdentifier)) {
+    return await listPosts({ author: authorIdentifier }, options)
+  }
+
+  const user = await User.findOne({ username: authorIdentifier })
   if (!user) return []
   return await listPosts({ author: user._id }, options)
 }

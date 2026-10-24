@@ -48,6 +48,10 @@ describe('list posts', () => {
     const posts = await listPostsByAuthor(createdSamplePosts[0].author)
     expect(posts.length).toBe(1)
   })
+  test('should list all posts by author username', async () => {
+    const posts = await listPostsByAuthor(samplePosts[0].username)
+    expect(posts.length).toBe(1)
+  })
   test('should list posts by tag', async () => {
     const posts = await listPostsByTag('tag1')
     expect(posts.length).toBe(1)
