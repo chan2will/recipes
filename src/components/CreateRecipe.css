@@ -1,0 +1,137 @@
+.create-recipe {
+  box-sizing: border-box;
+  width: min(100%, 620px);
+  margin: 24px auto;
+  padding: clamp(22px, 5vw, 36px);
+  border: 1px solid #e8e5df;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 12px 34px rgb(52 43 29 / 8%);
+  color: #292820;
+}
+
+.create-recipe__header {
+  margin-bottom: 28px;
+}
+
+.create-recipe__header h2 {
+  margin: 4px 0 8px;
+  font-size: clamp(1.6rem, 4vw, 2rem);
+  letter-spacing: -0.035em;
+}
+
+.create-recipe__header p {
+  margin: 0;
+  color: #716f67;
+  line-height: 1.5;
+}
+
+.create-recipe__header .create-recipe__eyebrow {
+  color: #56804d;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.create-recipe__field {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.create-recipe__field label {
+  font-size: 0.92rem;
+  font-weight: 650;
+}
+
+.create-recipe__field label span {
+  color: #b94b3f;
+}
+
+.create-recipe__field input,
+.create-recipe__field textarea {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #dcd9d1;
+  border-radius: 10px;
+  background: #fffefa;
+  color: inherit;
+  font: inherit;
+  transition:
+    border-color 150ms ease,
+    box-shadow 150ms ease;
+}
+
+.create-recipe__field textarea {
+  min-height: 130px;
+  resize: vertical;
+  line-height: 1.5;
+}
+
+.create-recipe__field input::placeholder,
+.create-recipe__field textarea::placeholder {
+  color: #a09d94;
+}
+
+.create-recipe__field input:focus,
+.create-recipe__field textarea:focus {
+  border-color: #63895a;
+  outline: none;
+  box-shadow: 0 0 0 3px rgb(99 137 90 / 17%);
+}
+
+.create-recipe__preview {
+  display: block;
+  width: 100%;
+  max-height: 280px;
+  margin: -4px 0 20px;
+  border-radius: 12px;
+  background: #f5f2eb;
+  object-fit: cover;
+}
+
+.create-recipe__submit {
+  width: 100%;
+  padding: 13px 18px;
+  border: 0;
+  border-radius: 10px;
+  background: #557a4c;
+  color: #fff;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 700;
+  transition:
+    background-color 150ms ease,
+    transform 150ms ease;
+}
+
+.create-recipe__submit:hover:not(:disabled) {
+  transform: translateY(-1px);
+  background: #44663c;
+}
+
+.create-recipe__submit:focus-visible {
+  outline: 3px solid #8eaf83;
+  outline-offset: 3px;
+}
+
+.create-recipe__submit:disabled {
+  cursor: not-allowed;
+  opacity: 0.58;
+}
+
+.create-recipe__message {
+  margin: 16px 0 0;
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+
+.create-recipe__message--success {
+  color: #376a36;
+}
+
+.create-recipe__message--error {
+  color: #a33e35;
+}

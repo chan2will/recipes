@@ -4,8 +4,11 @@ import { User } from '../db/models/user.js'
 
 export class RecipeAuthorError extends Error {}
 
-export async function createRecipe(userId, { title, contents, tags }) {
-  const recipe = new Recipe({ title, author: userId, contents, tags })
+export async function createRecipe(
+  userId,
+  { title, contents, tags, imageUrl },
+) {
+  const recipe = new Recipe({ title, author: userId, contents, tags, imageUrl })
   return await recipe.save()
 }
 
@@ -41,11 +44,11 @@ export async function getRecipeById(recipeId) {
 export async function updateRecipeById(
   userId,
   recipeId,
-  { title, contents, tags },
+  { title, contents, tags, imageUrl },
 ) {
   return await Recipe.findOneAndUpdate(
     { _id: recipeId, author: userId },
-    { $set: { title, contents, tags } },
+    { $set: { title, contents, tags, imageUrl } },
     { new: true },
   )
 }

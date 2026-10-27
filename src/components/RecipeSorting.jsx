@@ -10,31 +10,34 @@ export function RecipeSorting({
   onOrderChange,
 }) {
   return (
-    <div>
-      <label htmlFor='sortBy'>Sort by:</label>
-      <select
-        name='sortBy'
-        id='sortBy'
-        value={value}
-        onChange={(e) => onChange(e.target.value)}
-      >
-        {fields.map((field) => (
-          <option key={field} value={field}>
-            {field}
-          </option>
-        ))}
-      </select>
-      {' / '}
-      <label htmlFor='sortOrder'>Sort order:</label>
-      <select
-        name='sortOrder'
-        id='sortOrder'
-        value={orderValue}
-        onChange={(e) => onOrderChange(e.target.value)}
-      >
-        <option value='asc'>Ascending</option>
-        <option value='desc'>Descending</option>
-      </select>
+    <div className='recipe-sorting'>
+      <div className='recipe-sorting__control'>
+        <label htmlFor='sortBy'>Sort by</label>
+        <select
+          name='sortBy'
+          id='sortBy'
+          value={value}
+          onChange={(e) => onChange(e.target.value)}
+        >
+          {fields.map((field) => (
+            <option key={field} value={field}>
+              {field}
+            </option>
+          ))}
+        </select>
+      </div>
+      <div className='recipe-sorting__control'>
+        <label htmlFor='sortOrder'>Sort order</label>
+        <select
+          name='sortOrder'
+          id='sortOrder'
+          value={orderValue}
+          onChange={(e) => onOrderChange(e.target.value)}
+        >
+          <option value='asc'>Ascending</option>
+          <option value='desc'>Descending</option>
+        </select>
+      </div>
     </div>
   )
 }

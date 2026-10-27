@@ -1,8 +1,8 @@
 import PropTypes from 'prop-types'
 export function RecipeFilter({ field, value, onChange }) {
   return (
-    <div>
-      <label htmlFor={`filter-${field}`}>{field}:</label>
+    <div className='recipe-filter'>
+      <label htmlFor={`filter-${field}`}>Author</label>
       <input
         type='text'
         name={`filter-${field}`}

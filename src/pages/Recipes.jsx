@@ -6,6 +6,8 @@ import { useState } from 'react'
 import { getRecipes } from '../api/recipes.js'
 import { RecipeSorting } from '../components/RecipeSorting.jsx'
 import { Header } from '../components/Header.jsx'
+import './Recipes.css'
+
 export function Recipes() {
   const [author, setAuthor] = useState('')
   const [sortBy, setSortBy] = useState('createdAt')
@@ -18,28 +20,34 @@ export function Recipes() {
   const recipes = recipesQuery.data ?? []
 
   return (
-    <div style={{ padding: 8 }}>
+    <div className='recipes-page'>
       <Header />
-      <br />
-      {recipesQuery.isLoading && <p>Loading recipes...</p>}
-      <CreateRecipe />
-      <br />
-      Filter by:
-      <RecipeFilter
-        field='author'
-        value={author}
-        onChange={(value) => setAuthor(value)}
-      />
-      <br />
-      <RecipeSorting
-        fields={['createdAt', 'updatedAt']}
-        value={sortBy}
-        onChange={(value) => setSortBy(value)}
-        orderValue={sortOrder}
-        onOrderChange={(value) => setSortOrder(value)}
-      />
-      <hr />
-      <RecipeList recipes={recipes} />
+      <main className='recipes-layout'>
+        <aside className='recipes-layout__form'>
+          <CreateRecipe />
+        </aside>
+        <section className='recipes-layout__results' aria-label='Recipe list'>
+          <div className='recipes-layout__toolbar'>
+            <RecipeFilter
+              field='author'
+              value={author}
+              onChange={(value) => setAuthor(value)}
+            />
+            <RecipeSorting
+              fields={['createdAt', 'updatedAt']}
+              value={sortBy}
+              onChange={(value) => setSortBy(value)}
+              orderValue={sortOrder}
+              onOrderChange={(value) => setSortOrder(value)}
+            />
+          </div>
+          {recipesQuery.isLoading && <p>Loading recipes...</p>}
+          {recipesQuery.isError && <p role='alert'>Could not load recipes.</p>}
+          <div className='recipes-layout__list' aria-label='Scrollable recipes'>
+            <RecipeList recipes={recipes} />
+          </div>
+        </section>
+      </main>
     </div>
   )
 }

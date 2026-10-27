@@ -1,15 +1,21 @@
+const configuredApiUrl = (import.meta.env.VITE_BACKEND_URL || '').replace(
+  /\/+$/,
+  '',
+)
+const API_BASE_URL = configuredApiUrl.endsWith('/api/v1')
+  ? configuredApiUrl
+  : `${configuredApiUrl}/api/v1`
+
 export const getRecipes = async (queryParams = {}) => {
   const res = await fetch(
-    `${import.meta.env.VITE_BACKEND_URL}/recipes?${new URLSearchParams(
-      queryParams,
-    )}`,
+    `${API_BASE_URL}/recipes?${new URLSearchParams(queryParams)}`,
   )
   return await res.json()
 }
 
 export const createRecipe = async (recipe) => {
   const token = window.localStorage.getItem('token')
-  const res = await fetch(`${import.meta.env.VITE_BACKEND_URL}/recipes`, {
+  const res = await fetch(`${API_BASE_URL}/recipes`, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',

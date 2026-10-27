@@ -94,6 +94,14 @@ describe('creating recipes', () => {
     expect(createdRecipe.tags).toEqual([])
     expect(createdRecipe.contents).toBeUndefined()
   })
+  test('saves an image URL', async () => {
+    const imageUrl = 'https://example.com/recipe.jpg'
+    const createdRecipe = await createRecipe(createdSampleRecipes[0].author, {
+      title: 'recipe with image',
+      imageUrl,
+    })
+    expect(createdRecipe.imageUrl).toBe(imageUrl)
+  })
 })
 
 describe('get recipes by id', () => {
