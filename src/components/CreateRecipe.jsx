@@ -6,10 +6,10 @@ import './CreateRecipe.css'
 export function CreateRecipe() {
   const queryClient = useQueryClient()
   const [title, setTitle] = useState('')
-  const [contents, setContents] = useState('')
+  const [ingredients, setIngredients] = useState('')
   const [imageUrl, setImageUrl] = useState('')
   const createRecipeMutation = useMutation({
-    mutationFn: () => createRecipe({ title, contents, imageUrl }),
+    mutationFn: () => createRecipe({ title, ingredients, imageUrl }),
     onSuccess: () => queryClient.invalidateQueries({ queryKey: ['recipes'] }),
     onError: (error) => {
       console.error('Error creating recipe:', error)
@@ -44,14 +44,14 @@ export function CreateRecipe() {
         />
       </div>
       <div className='create-recipe__field'>
-        <label htmlFor='create-contents'>Ingredients</label>
+        <label htmlFor='create-ingredients'>Ingredients</label>
         <textarea
-          id='create-contents'
-          name='create-contents'
-          value={contents}
+          id='create-ingredients'
+          name='create-ingredients'
+          value={ingredients}
           placeholder='List ingredients and any helpful notes'
           rows={5}
-          onChange={(e) => setContents(e.target.value)}
+          onChange={(e) => setIngredients(e.target.value)}
         />
       </div>
       <div className='create-recipe__field'>

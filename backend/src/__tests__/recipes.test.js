@@ -32,7 +32,7 @@ beforeEach(async () => {
     const createdRecipe = new Recipe({
       title: sampleRecipe.title,
       author: user._id,
-      contents: `contents ${index + 1}`,
+      ingredients: `ingredients ${index + 1}`,
       tags: sampleRecipe.tags,
     })
     createdSampleRecipes.push(await createdRecipe.save())
@@ -62,27 +62,28 @@ describe('creating recipes', () => {
   test('with all params should succeed', async () => {
     const recipe = {
       title: 'title test',
-      contents: 'contents test',
+      ingredients: 'ingredients test',
       tags: ['mongoose', 'mongodb'],
     }
     const author = createdSampleRecipes[0].author
     const createdRecipe = await createRecipe(author, recipe)
     expect(createdRecipe._id).toBeInstanceOf(mongoose.Types.ObjectId)
     expect(createdRecipe.author.toString()).toBe(author.toString())
+    expect(createdRecipe.ingredients).toBe(recipe.ingredients)
   })
   test('uses the authenticated author instead of a supplied author', async () => {
     const author = createdSampleRecipes[0].author
     const createdRecipe = await createRecipe(author, {
       title: 'title test',
       author: createdSampleRecipes[1].author,
-      contents: 'contents test',
+      ingredients: 'ingredients test',
     })
     expect(createdRecipe.author.toString()).toBe(author.toString())
   })
   test('without title should fail', async () => {
     await expect(
       createRecipe(createdSampleRecipes[0].author, {
-        contents: 'contents test',
+        ingredients: 'ingredients test',
       }),
     ).rejects.toThrow('title')
   })
@@ -92,7 +93,7 @@ describe('creating recipes', () => {
     })
     expect(createdRecipe._id).toBeInstanceOf(mongoose.Types.ObjectId)
     expect(createdRecipe.tags).toEqual([])
-    expect(createdRecipe.contents).toBeUndefined()
+    expect(createdRecipe.ingredients).toBeUndefined()
   })
   test('saves an image URL', async () => {
     const imageUrl = 'https://example.com/recipe.jpg'
@@ -115,13 +116,16 @@ describe('updating recipes', () => {
   test('should update recipe property', async () => {
     const originalAuthor = createdSampleRecipes[0].author
     const updatedTitle = 'Test update title'
+    const updatedIngredients = 'Updated ingredients'
     await updateRecipeById(originalAuthor, createdSampleRecipes[0]._id, {
       title: updatedTitle,
+      ingredients: updatedIngredients,
     })
     const updatedRecipe = await Recipe.findById(createdSampleRecipes[0]._id)
     expect(updatedRecipe).not.toBeNull()
     expect(updatedRecipe.author.toString()).toBe(originalAuthor.toString())
     expect(updatedRecipe.title).toBe(updatedTitle)
+    expect(updatedRecipe.ingredients).toBe(updatedIngredients)
     expect(updatedRecipe.tags).toEqual(createdSampleRecipes[0].tags)
   })
 

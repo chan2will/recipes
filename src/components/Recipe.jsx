@@ -1,11 +1,11 @@
 import PropTypes from 'prop-types'
 import { User } from './User.jsx'
-export function Recipe({ title, contents, imageUrl, author: userId }) {
+export function Recipe({ title, ingredients, imageUrl, author: userId }) {
   return (
     <article>
       <h2>{title}</h2>
       {imageUrl && <img src={imageUrl} alt={`${title} recipe`} />}
-      {contents && <p>{contents}</p>}
+      {ingredients && <p>{ingredients}</p>}
       <p>
         <strong>Author:</strong> <User id={userId} />
       </p>
@@ -14,7 +14,7 @@ export function Recipe({ title, contents, imageUrl, author: userId }) {
 }
 Recipe.propTypes = {
   title: PropTypes.string.isRequired,
-  contents: PropTypes.string,
+  ingredients: PropTypes.string,
   imageUrl: PropTypes.string,
   author: PropTypes.string.isRequired,
 }

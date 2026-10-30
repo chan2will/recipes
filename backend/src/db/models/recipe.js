@@ -4,7 +4,7 @@ const recipeSchema = new Schema(
   {
     title: { type: String, required: true },
     author: { type: Schema.Types.ObjectId, ref: 'user', required: false },
-    contents: { type: String, required: false },
+    ingredients: { type: String, required: false },
     tags: [{ type: String }],
     imageUrl: { type: String, trim: true },
   },

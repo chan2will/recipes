@@ -5,7 +5,7 @@ await initDatabase()
 const recipe = new Recipe({
   title: 'Hello Chandler anther 1',
   author: 'Black',
-  contents: 'another recipe',
+  ingredients: 'another recipe',
   tags: ['hello', 'mongoose'],
 })
 

@@ -6,9 +6,15 @@ export class RecipeAuthorError extends Error {}
 
 export async function createRecipe(
   userId,
-  { title, contents, tags, imageUrl },
+  { title, ingredients, tags, imageUrl },
 ) {
-  const recipe = new Recipe({ title, author: userId, contents, tags, imageUrl })
+  const recipe = new Recipe({
+    title,
+    author: userId,
+    ingredients,
+    tags,
+    imageUrl,
+  })
   return await recipe.save()
 }
 
@@ -44,11 +50,11 @@ export async function getRecipeById(recipeId) {
 export async function updateRecipeById(
   userId,
   recipeId,
-  { title, contents, tags, imageUrl },
+  { title, ingredients, tags, imageUrl },
 ) {
   return await Recipe.findOneAndUpdate(
     { _id: recipeId, author: userId },
-    { $set: { title, contents, tags, imageUrl } },
+    { $set: { title, ingredients, tags, imageUrl } },
     { new: true },
   )
 }
