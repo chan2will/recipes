@@ -1,0 +1,89 @@
+.recipe-table-container {
+  overflow-x: auto;
+  width: 100%;
+}
+
+.recipe-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 2rem 0;
+  font-size: 1rem;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+  background-color: white;
+}
+
+.recipe-table thead tr {
+  background-color: #2c3e50;
+  color: white;
+  text-align: left;
+  font-weight: bold;
+}
+
+.recipe-table th {
+  padding: 1rem;
+  border: 1px solid #ddd;
+}
+
+.recipe-table tbody tr {
+  border-bottom: 1px solid #ddd;
+  transition: background-color 0.2s ease;
+}
+
+.recipe-table tbody tr:hover {
+  background-color: #f5f5f5;
+}
+
+.recipe-table td {
+  padding: 1rem;
+  border: 1px solid #ddd;
+}
+
+.recipe-table-title {
+  font-weight: 600;
+  color: #2c3e50;
+}
+
+.recipe-table-title-link {
+  color: #e74c3c;
+  text-decoration: none;
+  font-weight: 600;
+  transition: color 0.3s ease;
+  cursor: pointer;
+}
+
+.recipe-table-title-link:hover {
+  color: #c0392b;
+  text-decoration: underline;
+}
+
+.recipe-table-author {
+  color: #555;
+}
+
+.recipe-table-likes {
+  text-align: center;
+  font-weight: 600;
+  color: #e74c3c;
+}
+
+.recipe-table-empty {
+  text-align: center;
+  color: #999;
+  font-style: italic;
+  padding: 2rem !important;
+}
+
+@media (max-width: 768px) {
+  .recipe-table {
+    font-size: 0.9rem;
+  }
+
+  .recipe-table th,
+  .recipe-table td {
+    padding: 0.75rem 0.5rem;
+  }
+
+  .recipe-table-title-link {
+    font-size: 0.95rem;
+  }
+}

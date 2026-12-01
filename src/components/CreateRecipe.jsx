@@ -10,7 +10,12 @@ export function CreateRecipe() {
   const [imageUrl, setImageUrl] = useState('')
   const createRecipeMutation = useMutation({
     mutationFn: () => createRecipe({ title, ingredients, imageUrl }),
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: ['recipes'] }),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['recipes'], exact: false })
+      setTitle('')
+      setIngredients('')
+      setImageUrl('')
+    },
     onError: (error) => {
       console.error('Error creating recipe:', error)
     },

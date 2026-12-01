@@ -29,3 +29,13 @@ export const createRecipe = async (recipe) => {
   }
   return result
 }
+
+export const likeRecipe = async (recipeId) => {
+  const res = await fetch(`${API_BASE_URL}/recipes/${recipeId}/like`, {
+    method: 'PATCH',
+  })
+  if (!res.ok) {
+    throw new Error('Failed to like recipe')
+  }
+  return await res.json()
+}

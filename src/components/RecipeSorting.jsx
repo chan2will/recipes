@@ -1,7 +1,11 @@
 import PropTypes from 'prop-types'
-RecipeSorting.propTypes = {
-  fields: PropTypes.arrayOf(PropTypes.string).isRequired,
+
+const fieldLabels = {
+  createdAt: 'Date Created',
+  updatedAt: 'Date Updated',
+  likes: 'Likes',
 }
+
 export function RecipeSorting({
   fields = [],
   value,
@@ -21,7 +25,7 @@ export function RecipeSorting({
         >
           {fields.map((field) => (
             <option key={field} value={field}>
-              {field}
+              {fieldLabels[field] || field}
             </option>
           ))}
         </select>

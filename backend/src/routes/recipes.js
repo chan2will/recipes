@@ -6,6 +6,7 @@ import {
   updateRecipeById,
   deleteRecipeById,
   createRecipe,
+  likeRecipeById,
   RecipeAuthorError,
 } from '../services/recipes.js'
 import { requireAuth } from '../middleware/jwt.js'
@@ -57,10 +58,18 @@ export function recipeRoutes(app) {
   })
 
   app.delete('/api/v1/recipes/:id', requireAuth, async (req, res) => {
-    const deletedRecipe = await deleteRecipeById(req.auth.userId, req.params.id)
-    if (!deletedRecipe) {
+    const result = await deleteRecipeById(req.auth.userId, req.params.id)
+    if (result.deletedCount === 0) {
       return res.status(404).json({ error: 'Recipe not found' })
     }
     res.json({ message: 'Recipe deleted successfully' })
+  })
+
+  app.patch('/api/v1/recipes/:id/like', async (req, res) => {
+    const recipe = await likeRecipeById(req.params.id)
+    if (!recipe) {
+      return res.status(404).json({ error: 'Recipe not found' })
+    }
+    res.json(recipe)
   })
 }

@@ -26,7 +26,7 @@ services:
     build:
       context: .
       args:
-        VITE_BACKEND_URL: https://studious-robot-q77qjvpgxv24g4g-3001.app.github.dev/api/v1
+        VITE_BACKEND_URL: https://disreputable-crypt-699gqv4xwrfrqvw-3001.app.github.dev/api/v1
     ports:
       - '3000:80'
     depends_on:

@@ -22,7 +22,9 @@ async function listRecipes(
   query = {},
   { sortBy = 'createdAt', sortOrder = 'descending' } = {},
 ) {
-  return await Recipe.find(query).sort({ [sortBy]: sortOrder })
+  const mongoSortOrder =
+    sortOrder === 'ascending' || sortOrder === 'asc' ? 1 : -1
+  return await Recipe.find(query).sort({ [sortBy]: mongoSortOrder })
 }
 
 export async function listAllRecipes(options) {
@@ -61,4 +63,12 @@ export async function updateRecipeById(
 
 export async function deleteRecipeById(userId, recipeId) {
   return await Recipe.deleteOne({ _id: recipeId, author: userId })
+}
+
+export async function likeRecipeById(recipeId) {
+  return await Recipe.findByIdAndUpdate(
+    recipeId,
+    { $inc: { likes: 1 } },
+    { new: true },
+  )
 }

@@ -1,6 +1,6 @@
 import { CreateRecipe } from '../components/CreateRecipe.jsx'
 import { RecipeFilter } from '../components/RecipeFilter.jsx'
-import { RecipeList } from '../components/RecipeList.jsx'
+import { RecipeTable } from '../components/RecipeTable.jsx'
 import { useQuery } from '@tanstack/react-query'
 import { useState } from 'react'
 import { getRecipes } from '../api/recipes.js'
@@ -11,7 +11,7 @@ import './Recipes.css'
 export function Recipes() {
   const [author, setAuthor] = useState('')
   const [sortBy, setSortBy] = useState('createdAt')
-  const [sortOrder, setSortOrder] = useState('descending')
+  const [sortOrder, setSortOrder] = useState('desc')
   const recipesQuery = useQuery({
     queryKey: ['recipes', { author, sortBy, sortOrder }],
     queryFn: async () => getRecipes({ author, sortBy, sortOrder }),
@@ -34,7 +34,7 @@ export function Recipes() {
               onChange={(value) => setAuthor(value)}
             />
             <RecipeSorting
-              fields={['createdAt', 'updatedAt']}
+              fields={['createdAt', 'updatedAt', 'likes']}
               value={sortBy}
               onChange={(value) => setSortBy(value)}
               orderValue={sortOrder}
@@ -43,8 +43,8 @@ export function Recipes() {
           </div>
           {recipesQuery.isLoading && <p>Loading recipes...</p>}
           {recipesQuery.isError && <p role='alert'>Could not load recipes.</p>}
-          <div className='recipes-layout__list' aria-label='Scrollable recipes'>
-            <RecipeList recipes={recipes} />
+          <div className='recipes-layout__list' aria-label='Recipe table'>
+            <RecipeTable recipes={recipes} />
           </div>
         </section>
       </main>
