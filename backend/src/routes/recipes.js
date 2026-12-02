@@ -45,6 +45,7 @@ export function recipeRoutes(app) {
         author: newRecipe.author,
         imageUrl: newRecipe.imageUrl,
         createdAt: newRecipe.createdAt,
+        creatorId: req.auth.userId,
       })
 
       res.status(201).json(newRecipe)

@@ -55,6 +55,7 @@ NotificationPopup.propTypes = {
     title: PropTypes.string.isRequired,
     author: PropTypes.string.isRequired,
     imageUrl: PropTypes.string,
+    creatorId: PropTypes.string,
   }).isRequired,
   onDismiss: PropTypes.func.isRequired,
   onViewRecipe: PropTypes.func.isRequired,

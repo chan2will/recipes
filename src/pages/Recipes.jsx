@@ -5,6 +5,7 @@ import { NotificationPopup } from '../components/NotificationPopup.jsx'
 import { useQuery } from '@tanstack/react-query'
 import { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
+import { jwtDecode } from 'jwt-decode'
 import { getRecipes } from '../api/recipes.js'
 import { RecipeSorting } from '../components/RecipeSorting.jsx'
 import { Header } from '../components/Header.jsx'
@@ -22,6 +23,21 @@ export function Recipes() {
   const [sortOrder, setSortOrder] = useState('desc')
   const [notification, setNotification] = useState(null)
 
+  // Get current user ID from token
+  const getCurrentUserId = () => {
+    const token = window.localStorage.getItem('token')
+    if (!token) return null
+    try {
+      const decoded = jwtDecode(token)
+      return decoded.userId
+    } catch (error) {
+      console.error('Failed to decode token:', error)
+      return null
+    }
+  }
+
+  const currentUserId = getCurrentUserId()
+
   const recipesQuery = useQuery({
     queryKey: ['recipes', { author, sortBy, sortOrder }],
     queryFn: async () => getRecipes({ author, sortBy, sortOrder }),
@@ -35,7 +51,10 @@ export function Recipes() {
 
     // Listen for new recipes
     const handleRecipeCreated = (recipe) => {
-      setNotification(recipe)
+      // Only show notification if current user is NOT the creator
+      if (recipe.creatorId !== currentUserId) {
+        setNotification(recipe)
+      }
     }
 
     onRecipeCreated(handleRecipeCreated)
@@ -43,7 +62,7 @@ export function Recipes() {
     return () => {
       offRecipeCreated(handleRecipeCreated)
     }
-  }, [])
+  }, [currentUserId])
 
   const handleDismissNotification = () => {
     setNotification(null)
