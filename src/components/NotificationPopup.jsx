@@ -2,7 +2,7 @@ import { useEffect } from 'react'
 import PropTypes from 'prop-types'
 import './NotificationPopup.css'
 
-export function NotificationPopup({ recipe, onDismiss }) {
+export function NotificationPopup({ recipe, onDismiss, onViewRecipe }) {
   useEffect(() => {
     const timer = setTimeout(() => {
       onDismiss()
@@ -10,6 +10,11 @@ export function NotificationPopup({ recipe, onDismiss }) {
 
     return () => clearTimeout(timer)
   }, [onDismiss])
+
+  const handleViewRecipe = () => {
+    onDismiss()
+    onViewRecipe(recipe._id)
+  }
 
   return (
     <div className='notification-popup'>
@@ -25,6 +30,12 @@ export function NotificationPopup({ recipe, onDismiss }) {
           <h3 className='notification-popup__title'>New Recipe!</h3>
           <p className='notification-popup__recipe-title'>{recipe.title}</p>
           <p className='notification-popup__author'>by {recipe.author}</p>
+          <button
+            className='notification-popup__view-link'
+            onClick={handleViewRecipe}
+          >
+            View Recipe →
+          </button>
         </div>
         <button
           className='notification-popup__close'
@@ -40,9 +51,11 @@ export function NotificationPopup({ recipe, onDismiss }) {
 
 NotificationPopup.propTypes = {
   recipe: PropTypes.shape({
+    _id: PropTypes.string.isRequired,
     title: PropTypes.string.isRequired,
     author: PropTypes.string.isRequired,
     imageUrl: PropTypes.string,
   }).isRequired,
   onDismiss: PropTypes.func.isRequired,
+  onViewRecipe: PropTypes.func.isRequired,
 }

@@ -4,6 +4,7 @@ import { RecipeTable } from '../components/RecipeTable.jsx'
 import { NotificationPopup } from '../components/NotificationPopup.jsx'
 import { useQuery } from '@tanstack/react-query'
 import { useState, useEffect } from 'react'
+import { useNavigate } from 'react-router-dom'
 import { getRecipes } from '../api/recipes.js'
 import { RecipeSorting } from '../components/RecipeSorting.jsx'
 import { Header } from '../components/Header.jsx'
@@ -15,6 +16,7 @@ import {
 import './Recipes.css'
 
 export function Recipes() {
+  const navigate = useNavigate()
   const [author, setAuthor] = useState('')
   const [sortBy, setSortBy] = useState('createdAt')
   const [sortOrder, setSortOrder] = useState('desc')
@@ -45,6 +47,10 @@ export function Recipes() {
 
   const handleDismissNotification = () => {
     setNotification(null)
+  }
+
+  const handleViewRecipe = (recipeId) => {
+    navigate(`/recipes/${recipeId}`)
   }
 
   return (
@@ -80,6 +86,7 @@ export function Recipes() {
         <NotificationPopup
           recipe={notification}
           onDismiss={handleDismissNotification}
+          onViewRecipe={handleViewRecipe}
         />
       )}
     </div>
