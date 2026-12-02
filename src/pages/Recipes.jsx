@@ -1,23 +1,51 @@
 import { CreateRecipe } from '../components/CreateRecipe.jsx'
 import { RecipeFilter } from '../components/RecipeFilter.jsx'
 import { RecipeTable } from '../components/RecipeTable.jsx'
+import { NotificationPopup } from '../components/NotificationPopup.jsx'
 import { useQuery } from '@tanstack/react-query'
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { getRecipes } from '../api/recipes.js'
 import { RecipeSorting } from '../components/RecipeSorting.jsx'
 import { Header } from '../components/Header.jsx'
+import {
+  initSocket,
+  onRecipeCreated,
+  offRecipeCreated,
+} from '../services/socketService.js'
 import './Recipes.css'
 
 export function Recipes() {
   const [author, setAuthor] = useState('')
   const [sortBy, setSortBy] = useState('createdAt')
   const [sortOrder, setSortOrder] = useState('desc')
+  const [notification, setNotification] = useState(null)
+
   const recipesQuery = useQuery({
     queryKey: ['recipes', { author, sortBy, sortOrder }],
     queryFn: async () => getRecipes({ author, sortBy, sortOrder }),
   })
 
   const recipes = recipesQuery.data ?? []
+
+  useEffect(() => {
+    // Initialize socket connection
+    initSocket()
+
+    // Listen for new recipes
+    const handleRecipeCreated = (recipe) => {
+      setNotification(recipe)
+    }
+
+    onRecipeCreated(handleRecipeCreated)
+
+    return () => {
+      offRecipeCreated(handleRecipeCreated)
+    }
+  }, [])
+
+  const handleDismissNotification = () => {
+    setNotification(null)
+  }
 
   return (
     <div className='recipes-page'>
@@ -48,6 +76,12 @@ export function Recipes() {
           </div>
         </section>
       </main>
+      {notification && (
+        <NotificationPopup
+          recipe={notification}
+          onDismiss={handleDismissNotification}
+        />
+      )}
     </div>
   )
 }

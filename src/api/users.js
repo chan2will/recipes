@@ -1,4 +1,10 @@
-const API_BASE_URL = import.meta.env.VITE_BACKEND_URL || '/api/v1'
+const configuredApiUrl = (import.meta.env.VITE_BACKEND_URL || '').replace(
+  /\/+$/,
+  '',
+)
+const API_BASE_URL = configuredApiUrl.endsWith('/api/v1')
+  ? configuredApiUrl
+  : `${configuredApiUrl}/api/v1`
 
 export const signup = async ({ username, email, password }) => {
   const response = await fetch(`${API_BASE_URL}/user/signup`, {
@@ -33,7 +39,7 @@ export const login = async ({ username, password }) => {
 }
 
 export const getUserById = async (id) => {
-  const res = await fetch(`${import.meta.env.VITE_BACKEND_URL}/user/${id}`, {
+  const res = await fetch(`${API_BASE_URL}/user/${id}`, {
     method: 'GET',
     headers: { 'Content-Type': 'application/json' },
   })

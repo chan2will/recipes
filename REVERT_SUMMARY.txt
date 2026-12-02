@@ -1,0 +1,58 @@
+SOCKET.IO REVERT SUMMARY
+========================
+
+Working Commit: 9a7f1d03b5b4520f22eaff5421bc6a5676a0ffdb
+
+FILES RESTORED:
+===============
+
+Frontend (5 files):
+  ✓ src/services/socketService.js (56 lines - minimal, no debug)
+  ✓ src/pages/Recipes.jsx (83 lines - no creator filtering)
+  ✓ src/components/NotificationPopup.jsx (48 lines - no view button)
+  ✓ src/components/RecipeTable.jsx (57 lines - no highlight)
+  ✓ src/App.jsx (removed SocketContextProvider)
+  ✓ src/main.jsx (removed console.logs)
+
+Backend (2 files):
+  ✓ backend/src/app.js (41 lines - simplified CORS)
+  ✓ backend/src/routes/recipes.js (86 lines - no console.log)
+
+FILES DELETED:
+==============
+  ✓ src/contexts/SocketContext.jsx
+  ✓ src/contexts/SocketContext.test.jsx
+  ✓ .env.local
+  ✓ All debug documentation files
+
+FEATURES REMOVED:
+==================
+  ✗ Creator ID filtering (was breaking Socket.io)
+  ✗ "View Recipe →" button (was not in working version)
+  ✗ SocketContext provider (was causing initialization issues)
+  ✗ Debug console logging (was cluttering output)
+
+TESTS PASSED:
+=============
+  ✓ npm run lint → 0 errors
+  ✓ npm run build → ✓ built in 10.87s
+  ✓ backend npm run lint → 0 errors
+
+SYSTEM STATUS:
+==============
+  ✓ Backend running (PID 55215)
+  ✓ Frontend dev server running (localhost:5173)
+  ✓ Socket.io server responsive
+  ✓ All dependencies installed
+
+NEXT STEPS:
+===========
+To verify notifications work:
+1. Open http://localhost:5173 in two browser tabs
+2. Log in with same user (or different users)
+3. Create a new recipe in one tab
+4. Verify notification popup appears in other tab
+5. Wait 5 seconds to see auto-dismiss
+
+If you want to add features again, do it one at a time
+and test thoroughly at each step!

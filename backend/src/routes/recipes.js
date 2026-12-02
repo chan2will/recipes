@@ -36,6 +36,17 @@ export function recipeRoutes(app) {
   app.post('/api/v1/recipes', requireAuth, async (req, res, next) => {
     try {
       const newRecipe = await createRecipe(req.auth.userId, req.body)
+
+      // Emit socket event to all connected clients
+      const io = app.get('io')
+      io.emit('recipe:created', {
+        _id: newRecipe._id,
+        title: newRecipe.title,
+        author: newRecipe.author,
+        imageUrl: newRecipe.imageUrl,
+        createdAt: newRecipe.createdAt,
+      })
+
       res.status(201).json(newRecipe)
     } catch (error) {
       if (error instanceof RecipeAuthorError) {
